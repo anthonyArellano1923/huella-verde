@@ -25,9 +25,16 @@ export const ILUSTRACIONES_ACCESORIOS = [
   'pulverizador',
   'tijeras-poda',
   'kit-cuidado',
+  'plato',
 ] as const;
 
-export const ILUSTRACION_IDS = [...ILUSTRACIONES_PLANTAS, ...ILUSTRACIONES_ACCESORIOS] as const;
+export const ILUSTRACIONES_ARTESANIAS = ['candelabro'] as const;
+
+export const ILUSTRACION_IDS = [
+  ...ILUSTRACIONES_PLANTAS,
+  ...ILUSTRACIONES_ACCESORIOS,
+  ...ILUSTRACIONES_ARTESANIAS,
+] as const;
 
 export type IlustracionId = (typeof ILUSTRACION_IDS)[number];
 
@@ -56,4 +63,6 @@ export const NOMBRES_ILUSTRACION: Record<IlustracionId, string> = {
   pulverizador: 'Pulverizador',
   'tijeras-poda': 'Tijeras de poda',
   'kit-cuidado': 'Kit de cuidado',
+  plato: 'Plato para maceta',
+  candelabro: 'Candelabro artesanal',
 };

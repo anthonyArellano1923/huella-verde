@@ -29,3 +29,5 @@ pnpm-debug.log*
 # (Si alguno ya estaba trackeado, hay que sacarlo con `git rm --cached`.)
 docs/
 PLAN.md
+# Retired files parked for manual deletion (owner rule: never delete).
+BORRAR/

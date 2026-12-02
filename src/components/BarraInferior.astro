@@ -261,7 +261,7 @@ import { formatCLP } from '../utils/money';
         eliminar.setAttribute('aria-label', `Eliminar ${item.nombre} del carrito`);
         // One unit left: "−" would delete the line; the trash button does that.
         menos.disabled = item.qty <= 1;
-        mas.disabled = item.qty >= MAX_POR_PRODUCTO;
+        mas.disabled = item.qty >= (item.max ?? MAX_POR_PRODUCTO);
         return fila;
       }),
     );

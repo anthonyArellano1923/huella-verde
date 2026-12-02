@@ -95,7 +95,7 @@ const maximo = Math.min(stock, MAX_POR_PRODUCTO);
 
     switch (objetivo.dataset.accion) {
       case 'agregar':
-        agregarAlCarrito({ id, nombre, precio: Number(caja.dataset.precio), miniatura: caja.dataset.miniatura });
+        agregarAlCarrito({ id, nombre, precio: Number(caja.dataset.precio), miniatura: caja.dataset.miniatura, max });
         // Keep keyboard focus on the control that replaced the button.
         caja.querySelector<HTMLButtonElement>('[data-accion="mas"]')?.focus();
         break;

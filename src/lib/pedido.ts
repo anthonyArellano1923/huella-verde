@@ -21,7 +21,7 @@ import { getServicio, getTamano } from '../data/servicios';
 import type { ItemPago } from './pasarela';
 
 /** Shop collections the cart may reference, with their short code for URLs. */
-export const COLECCIONES = { prendas: 'pr', plantas: 'pl', accesorios: 'ac' } as const;
+export const COLECCIONES = { prendas: 'pr', plantas: 'pl', accesorios: 'ac', artesanias: 'ar' } as const;
 export type Coleccion = keyof typeof COLECCIONES;
 
 /** Max units per product line (same cap as the cart UI). */

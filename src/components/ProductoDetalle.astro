@@ -1,6 +1,6 @@
 ---
 /**
- * Detail view shared by /plantas/[slug] and /accesorios/[slug].
+ * Detail view shared by /plantas/[slug], /accesorios/[slug] and /artesanias/[slug].
  *
  * Renders the photo or illustration, price, key facts, the cart island and a
  * WhatsApp fallback. The cart item id is "<collection>/<slug>" (e.g.
@@ -25,7 +25,7 @@ import {
 } from './producto-etiquetas';
 
 interface Props {
-  producto: CollectionEntry<'plantas'> | CollectionEntry<'accesorios'>;
+  producto: CollectionEntry<'plantas'> | CollectionEntry<'accesorios'> | CollectionEntry<'artesanias'>;
 }
 
 const { producto } = Astro.props;
@@ -35,25 +35,56 @@ const { Content } = await render(producto);
 const agotado = stock === 0;
 const esPlanta = producto.collection === 'plantas';
 const idCarrito = `${producto.collection}/${producto.id}`;
-const volver = esPlanta
-  ? { href: '/plantas/', texto: '← Volver a las plantas' }
-  : { href: '/accesorios/', texto: '← Volver a los accesorios' };
+const volver = {
+  plantas: { href: '/plantas/', texto: '← Volver a las plantas' },
+  accesorios: { href: '/accesorios/', texto: '← Volver a los accesorios' },
+  artesanias: { href: '/artesanias/', texto: '← Volver a las artesanías' },
+}[producto.collection];
 
 /** Key facts shown in the summary box, as [label, value] pairs. */
-const datos: [string, string][] =
-  producto.collection === 'plantas'
-    ? [
-        ['Luz', ETIQUETA_LUZ[producto.data.luz]],
-        ['Riego', ETIQUETA_RIEGO[producto.data.riego]],
-        ['Cuidado', ETIQUETA_DIFICULTAD[producto.data.dificultad]],
-        ['Mascotas', producto.data.petFriendly ? 'Apta para perros y gatos' : 'Mantener fuera de su alcance'],
-        ['Origen', producto.data.nativa ? 'Nativa de Chile' : 'Introducida'],
-      ]
-    : [
-        ['Categoría', ETIQUETA_CATEGORIA[producto.data.categoria]],
-        ['Plantas nativas', producto.data.aptoNativas ? 'Apto' : 'No recomendado'],
+/** Builds the key facts of a product; owner-written texts win over enum labels. */
+function datosDe(p: Props['producto']): [string, string][] {
+  switch (p.collection) {
+    case 'plantas': {
+      const d = p.data;
+      const origen = d.nativa ? 'Nativa de Chile' : d.origenDetalle;
+      return [
+        ['Luz', d.luzDetalle ?? ETIQUETA_LUZ[d.luz]],
+        ['Riego', d.riegoDetalle ?? ETIQUETA_RIEGO[d.riego]],
+        ['Cuidado', ETIQUETA_DIFICULTAD[d.dificultad]],
+        ['Mascotas', d.mascotasDetalle ?? (d.petFriendly ? 'Apta para perros y gatos' : 'Mantener fuera de su alcance')],
+        ...(d.ambiente ? [['Ubicación', d.ambiente] as [string, string]] : []),
+        // Unknown origin: no row rather than a guess.
+        ...(origen ? [['Origen', origen] as [string, string]] : []),
       ];
-const advertencias = producto.collection === 'accesorios' ? producto.data.advertencias : [];
+    }
+    case 'accesorios': {
+      const d = p.data;
+      return [
+        ['Categoría', ETIQUETA_CATEGORIA[d.categoria]],
+        ...(d.material ? [['Material', d.material] as [string, string]] : []),
+        ...(d.medidas ? [['Medidas', d.medidas] as [string, string]] : []),
+        ['Plantas nativas', d.nativasDetalle ?? (d.aptoNativas ? 'Apto' : 'No recomendado')],
+      ];
+    }
+    case 'artesanias': {
+      const d = p.data;
+      return [
+        ['Tipo', d.tipo],
+        ['Material', d.material],
+        ...(d.medidas ? [['Medidas', d.medidas] as [string, string]] : []),
+        ...(d.piezaUnica ? [['Pieza', 'Única: formas y texturas varían'] as [string, string]] : []),
+      ];
+    }
+  }
+}
+const datos = datosDe(producto);
+const advertencias =
+  producto.collection === 'accesorios'
+    ? producto.data.advertencias
+    : producto.collection === 'artesanias'
+      ? producto.data.precauciones
+      : [];
 datos.push(['Disponibles', agotado ? 'Agotado' : String(stock)]);
 
 /**
@@ -73,7 +104,12 @@ const schemaProducto = {
   description: descripcion,
   sku: idCarrito,
   url: urlProducto,
-  category: producto.collection === 'accesorios' ? ETIQUETA_CATEGORIA[producto.data.categoria] : 'Plantas',
+  category:
+    producto.collection === 'accesorios'
+      ? ETIQUETA_CATEGORIA[producto.data.categoria]
+      : producto.collection === 'artesanias'
+        ? 'Artesanías'
+        : 'Plantas',
   ...(imagenSchema && { image: imagenSchema }),
   offers: {
     '@type': 'Offer',
@@ -130,7 +166,9 @@ function enlaceWhatsApp(consulta: boolean): string {
 
     <div class="info">
       <h1>{nombre}</h1>
-      {producto.collection === 'plantas' && <p class="cientifico">{producto.data.nombreCientifico}</p>}
+      {producto.collection === 'plantas' && producto.data.nombreCientifico && (
+        <p class="cientifico">{producto.data.nombreCientifico}</p>
+      )}
       <p class="precio">{formatCLP(precio)}</p>
 
       <dl class="datos">

@@ -24,6 +24,8 @@ import Regadera from './dibujos/Regadera.astro';
 import Pulverizador from './dibujos/Pulverizador.astro';
 import TijerasPoda from './dibujos/TijerasPoda.astro';
 import KitCuidado from './dibujos/KitCuidado.astro';
+import Plato from './dibujos/Plato.astro';
+import Candelabro from './dibujos/Candelabro.astro';
 import Generica from './dibujos/Generica.astro';
 
 interface Props {
@@ -57,6 +59,8 @@ const DIBUJOS: Record<IlustracionId, any> = {
   pulverizador: Pulverizador,
   'tijeras-poda': TijerasPoda,
   'kit-cuidado': KitCuidado,
+  plato: Plato,
+  candelabro: Candelabro,
 };
 const Dibujo = esIlustracionConocida(id) ? DIBUJOS[id] : Generica;
 ---

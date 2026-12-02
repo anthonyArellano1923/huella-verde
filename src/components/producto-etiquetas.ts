@@ -35,6 +35,7 @@ export const ETIQUETA_DIFICULTAD: Record<Planta['dificultad'], string> = {
 /** Accessory category labels (singular, for chips). */
 export const ETIQUETA_CATEGORIA: Record<Accesorio['categoria'], string> = {
   macetero: 'Macetero',
+  plato: 'Plato',
   sustrato: 'Sustrato',
   fertilizante: 'Fertilizante',
   suplemento: 'Suplemento',

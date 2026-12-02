@@ -15,7 +15,7 @@ import { formatCLP } from '../utils/money';
 import { ETIQUETA_CATEGORIA, ETIQUETA_DIFICULTAD } from './producto-etiquetas';
 
 interface Props {
-  producto: CollectionEntry<'plantas'> | CollectionEntry<'accesorios'>;
+  producto: CollectionEntry<'plantas'> | CollectionEntry<'accesorios'> | CollectionEntry<'artesanias'>;
   /**
    * Heading level of the product name. 2 on a flat grid (/plantas); 3 when
    * the grid sits under section h2s (/accesorios), so the outline nests.
@@ -38,7 +38,9 @@ const chips: string[] =
         ...(producto.data.nativa ? ['Nativa'] : []),
         ...(producto.data.petFriendly ? ['Apta mascotas'] : []),
       ]
-    : [ETIQUETA_CATEGORIA[producto.data.categoria]];
+    : producto.collection === 'accesorios'
+      ? [ETIQUETA_CATEGORIA[producto.data.categoria]]
+      : [producto.data.tipo, ...(producto.data.piezaUnica ? ['Pieza única'] : [])];
 ---
 
 <article class:list={['tarjeta', { agotado }]}>
@@ -57,7 +59,9 @@ const chips: string[] =
     </div>
     <div class="info">
       <Titulo class="nombre">{nombre}</Titulo>
-      {producto.collection === 'plantas' && <p class="cientifico">{producto.data.nombreCientifico}</p>}
+      {producto.collection === 'plantas' && producto.data.nombreCientifico && (
+        <p class="cientifico">{producto.data.nombreCientifico}</p>
+      )}
       <p class="descripcion">{descripcion}</p>
       <ul class="chips" aria-label="Características">
         {chips.map((chip) => <li>{chip}</li>)}

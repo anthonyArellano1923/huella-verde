@@ -25,6 +25,8 @@ export interface ItemCarrito {
   qty: number;
   /** Thumbnail URL (photo or /miniaturas/<id>.svg); optional for older carts. */
   miniatura?: string;
+  /** Units the buyer may take (stock, capped at MAX_POR_PRODUCTO); the server re-checks. */
+  max?: number;
 }
 
 /** Max units of one product per order (same cap as the server). */
@@ -53,6 +55,7 @@ function normalizar(raw: unknown): ItemCarrito | null {
     precio: r.precio,
     qty: Math.min(Math.max(1, Math.floor(r.qty)), MAX_POR_PRODUCTO),
     miniatura: typeof r.miniatura === 'string' ? r.miniatura : undefined,
+    max: typeof r.max === 'number' ? r.max : undefined,
   };
 }
 
@@ -94,7 +97,12 @@ export function agregarAlCarrito(item: Omit<ItemCarrito, 'qty'>) {
       items.map((i) =>
         i.id === item.id
           ? // Lines saved before thumbnails existed pick one up on the next add.
-            { ...i, miniatura: i.miniatura ?? item.miniatura, qty: Math.min(i.qty + 1, MAX_POR_PRODUCTO) }
+            {
+              ...i,
+              miniatura: i.miniatura ?? item.miniatura,
+              max: item.max ?? i.max,
+              qty: Math.min(i.qty + 1, item.max ?? MAX_POR_PRODUCTO),
+            }
           : i
       )
     );
@@ -114,7 +122,7 @@ export function cambiarCantidad(id: string, qty: number) {
   if (qty <= 0) {
     $carrito.set(items.filter((i) => i.id !== id));
   } else {
-    $carrito.set(items.map((i) => (i.id === id ? { ...i, qty: Math.min(qty, MAX_POR_PRODUCTO) } : i)));
+    $carrito.set(items.map((i) => (i.id === id ? { ...i, qty: Math.min(qty, i.max ?? MAX_POR_PRODUCTO) } : i)));
   }
 }
 

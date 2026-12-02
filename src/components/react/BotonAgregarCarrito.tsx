@@ -10,7 +10,7 @@
  * - `talla` es opcional; "única" u omitida no se muestra en el carrito.
  */
 import { useStore } from '@nanostores/react';
-import { $carrito, agregarAlCarrito } from '../../stores/carrito';
+import { $carrito, agregarAlCarrito, MAX_POR_PRODUCTO } from '../../stores/carrito';
 
 interface Props {
   slug: string;
@@ -41,7 +41,7 @@ export default function BotonAgregarCarrito({ slug, coleccion = 'prendas', nombr
         className="boton"
         type="button"
         disabled={sinStock}
-        onClick={() => agregarAlCarrito({ id, nombre, detalle, precio, miniatura })}
+        onClick={() => agregarAlCarrito({ id, nombre, detalle, precio, miniatura, max: Math.min(stock, MAX_POR_PRODUCTO) })}
       >
         {sinStock ? 'No quedan más unidades' : 'Agregar al carrito 🛒'}
       </button>

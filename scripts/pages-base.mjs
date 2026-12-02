@@ -18,7 +18,7 @@ const [dist = 'dist', base = '/huella-verde'] = process.argv.slice(2);
 
 /** Top-level routes and folders the site links to from code. */
 const RUTAS = [
-  'plantas', 'accesorios', 'servicios', 'reservar', 'carrito', 'contacto',
+  'plantas', 'accesorios', 'artesanias', 'servicios', 'reservar', 'carrito', 'contacto',
   'terminos', 'pago', 'api', 'ropita', 'dev', 'favicon', 'og-image', '_astro', 'sitemap',
 ];
 const rutas = RUTAS.join('|');

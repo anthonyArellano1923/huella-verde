@@ -3,7 +3,7 @@
  */
 import type { CollectionEntry } from 'astro:content';
 
-type Producto = CollectionEntry<'plantas'> | CollectionEntry<'accesorios'>;
+type Producto = CollectionEntry<'plantas'> | CollectionEntry<'accesorios'> | CollectionEntry<'artesanias'>;
 
 /**
  * Sorts products for display: featured first, sold-out last, then by name.

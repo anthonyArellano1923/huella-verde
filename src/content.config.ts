@@ -38,38 +38,15 @@ const prendas = defineCollection({
 /* ─────────────────────────── Plant shop ─────────────────────────── */
 
 /**
- * Plant illustration ids. The real SVGs live in
- * src/components/ilustraciones/Ilustracion.astro; an enum makes a typo in a
- * product file fail the build instead of rendering a blank image.
+ * Illustration ids per collection. The real SVGs live in
+ * src/components/ilustraciones/; an enum makes a typo in a product file fail
+ * the build instead of rendering a blank image. Single source: ids.ts.
  */
-const ILUSTRACIONES_PLANTAS = [
-  'suculenta',
-  'cactus',
-  'helecho',
-  'monstera',
-  'potus',
-  'lavanda',
-  'nativa-arbusto',
-  'planta-colgante',
-] as const;
-
-/** Accessory illustration ids (same contract as the plant ones). */
-const ILUSTRACIONES_ACCESORIOS = [
-  'macetero-terracota',
-  'macetero-ceramica',
-  'macetero-colgante',
-  'sustrato',
-  'fertilizante-liquido',
-  'abono-organico',
-  'regadera',
-  'pulverizador',
-  'tijeras-poda',
-  'kit-cuidado',
-] as const;
-
-/** Every illustration id the shop can reference, for the Ilustracion component. */
-export const ILUSTRACIONES = [...ILUSTRACIONES_PLANTAS, ...ILUSTRACIONES_ACCESORIOS] as const;
-export type IlustracionId = (typeof ILUSTRACIONES)[number];
+import {
+  ILUSTRACIONES_PLANTAS,
+  ILUSTRACIONES_ACCESORIOS,
+  ILUSTRACIONES_ARTESANIAS,
+} from './components/ilustraciones/ids';
 
 /**
  * Fields shared by every shop product (plants and accessories).
@@ -97,14 +74,18 @@ function camposProducto(image: SchemaContext['image']) {
   };
 }
 
+/*
+ * Shop loaders read only the top level of each folder: retired product files
+ * are parked in a BORRAR/ subfolder until they are deleted by hand.
+ */
 const plantas = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: './src/content/plantas' }),
+  loader: glob({ pattern: '*.md', base: './src/content/plantas' }),
   schema: ({ image }) =>
     z.object({
       ...camposProducto(image),
       ilustracion: z.enum(ILUSTRACIONES_PLANTAS),
-      /** Scientific name, plain text (pages apply the italics). */
-      nombreCientifico: z.string(),
+      /** Scientific name, plain text (pages apply the italics). Omit when unknown. */
+      nombreCientifico: z.string().optional(),
       /**
        * Botanical family. Links the plant to accessory warnings
        * (e.g. Proteaceae → avoid phosphorus fertilizers).
@@ -120,21 +101,61 @@ const plantas = defineCollection({
       petFriendly: z.boolean(),
       /** true = native to Chile. */
       nativa: z.boolean(),
+      /**
+       * Origin text when it is not simply "native": "Introducida",
+       * "Depende de la especie". Omitted (and nativa false) = origin unknown,
+       * so the page shows no origin row rather than guess.
+       */
+      origenDetalle: z.string().optional(),
+      /*
+       * Owner's own wording for the care facts. The enums above drive chips
+       * and sorting; these texts, when present, are what the detail page shows.
+       */
+      luzDetalle: z.string().optional(),
+      riegoDetalle: z.string().optional(),
+      mascotasDetalle: z.string().optional(),
+      /** Where it grows best: "Interior luminoso", "Exterior protegido"... */
+      ambiente: z.string().optional(),
     }),
 });
 
 const accesorios = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: './src/content/accesorios' }),
+  loader: glob({ pattern: '*.md', base: './src/content/accesorios' }),
   schema: ({ image }) =>
     z.object({
       ...camposProducto(image),
       ilustracion: z.enum(ILUSTRACIONES_ACCESORIOS),
-      categoria: z.enum(['macetero', 'sustrato', 'fertilizante', 'suplemento', 'cuidado', 'herramienta']),
+      categoria: z.enum(['macetero', 'plato', 'sustrato', 'fertilizante', 'suplemento', 'cuidado', 'herramienta']),
       /** true = suitable for Chilean native plants in general (see warnings). */
       aptoNativas: z.boolean(),
+      /** Owner's wording on native plants ("Según composición"); replaces Apto/No recomendado. */
+      nativasDetalle: z.string().optional(),
+      /** "Plástico", "Fibra de coco"... */
+      material: z.string().optional(),
+      /** Size or content: "8 L", "Ø 21 cm". */
+      medidas: z.string().optional(),
       /** Compatibility or safety notices, one sentence each. */
       advertencias: z.array(z.string()).default([]),
     }),
 });
 
-export const collections = { prendas, plantas, accesorios };
+/* ─────────────────────────── Handicrafts ─────────────────────────── */
+
+const artesanias = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content/artesanias' }),
+  schema: ({ image }) =>
+    z.object({
+      ...camposProducto(image),
+      ilustracion: z.enum(ILUSTRACIONES_ARTESANIAS),
+      /** Kind of piece, shown as a chip: "Decoración artesanal". */
+      tipo: z.string(),
+      material: z.string(),
+      medidas: z.string().optional(),
+      /** true = each piece is one of a kind (shapes and textures vary). */
+      piezaUnica: z.boolean().default(false),
+      /** Safety notices, one sentence each. */
+      precauciones: z.array(z.string()).default([]),
+    }),
+});
+
+export const collections = { prendas, plantas, accesorios, artesanias };

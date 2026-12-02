@@ -12,6 +12,7 @@ import { ordenarProductos } from '../../components/ordenar-productos';
 /** Section order and headings; empty categories are skipped. */
 const SECCIONES = [
   ['macetero', 'Maceteros'],
+  ['plato', 'Platos'],
   ['sustrato', 'Sustratos'],
   ['fertilizante', 'Fertilizantes'],
   ['suplemento', 'Suplementos'],
@@ -29,7 +30,7 @@ const secciones = SECCIONES.map(([categoria, titulo]) => ({
 
 <Base
   titulo="Maceteros, sustratos y accesorios para plantas"
-  descripcion={`Maceteros, sustratos, fertilizantes y herramientas de jardín en Santiago, elegidos según lo que necesita cada planta. Pago online o por transferencia. ${resumenEntrega()}`}
+  descripcion={`Maceteros, platos, sustratos y productos de cuidado para plantas en Santiago, elegidos según lo que necesita cada planta. Pago online o por transferencia. ${resumenEntrega()}`}
 >
   <div class="contenedor">
     <header class="encabezado">

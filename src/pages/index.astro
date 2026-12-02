@@ -11,16 +11,16 @@ import { SERVICIOS } from '../data/servicios';
 import { formatCLP } from '../utils/money';
 
 const categorias = [
-  { id: 'nativa-arbusto', nombre: 'Nativas', href: '/plantas/' },
-  { id: 'monstera', nombre: 'De interior', href: '/plantas/' },
-  { id: 'macetero-terracota', nombre: 'Maceteros', href: '/accesorios/' },
-  { id: 'regadera', nombre: 'Cuidado', href: '/accesorios/' },
+  { id: 'monstera', nombre: 'Plantas', href: '/plantas/' },
+  { id: 'macetero-terracota', nombre: 'Maceteros', href: '/accesorios/#macetero' },
+  { id: 'sustrato', nombre: 'Sustratos', href: '/accesorios/#sustrato' },
+  { id: 'candelabro', nombre: 'Artesanías', href: '/artesanias/' },
 ];
 ---
 
 <Base
   titulo="Peluquería canina y tienda de plantas"
-  descripcion="Huella Verde: peluquería canina con reserva de hora online y tienda de plantas nativas, maceteros y accesorios de cuidado en Santiago."
+  descripcion="Huella Verde: peluquería canina con reserva de hora online y tienda de plantas, maceteros, sustratos y artesanías en Santiago."
 >
   <section class="hero">
     <div class="contenedor hero__contenido">
@@ -28,7 +28,7 @@ const categorias = [
       <h1>Cuidamos a tu perro y a tus plantas</h1>
       <p class="bajada">
         Dos mundos bajo un mismo techo en Santiago: una peluquería canina con hora reservada online
-        y una tienda de plantas nativas y accesorios para el hogar.
+        y una tienda de plantas, accesorios y artesanías para el hogar.
       </p>
     </div>
   </section>
@@ -52,10 +52,10 @@ const categorias = [
         <Ilustracion id="monstera" />
       </div>
       <p class="sobretitulo">Tienda de plantas</p>
-      <h2 id="puerta-tienda">Flora nativa y objetos para cuidarla</h2>
+      <h2 id="puerta-tienda">Plantas y todo para cuidarlas</h2>
       <p>
-        Plantas de la zona central de Chile, maceteros, sustratos y herramientas elegidas con ojo
-        editorial para que tu casa respire verde.
+        Plantas de interior y exterior, maceteros, sustratos y artesanías hechas a mano para
+        que tu casa respire verde.
       </p>
       <div class="acciones">
         <a class="boton" href="/plantas/">Ver plantas</a>

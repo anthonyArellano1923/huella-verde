@@ -16,7 +16,7 @@ export const NEGOCIO = {
    */
   slogan: 'Con amor por las mascotas',
   descripcion:
-    'Huella Verde, en Santiago Centro: peluquería canina con reserva de hora online (baño, corte, stripping y deslanado) y tienda de plantas nativas y de interior con sus accesorios.',
+    'Huella Verde, en Santiago Centro: peluquería canina con reserva de hora online (baño, corte, stripping y deslanado) y tienda de plantas de interior y exterior, maceteros, sustratos y artesanías.',
 
   whatsapp: '954417939',
 

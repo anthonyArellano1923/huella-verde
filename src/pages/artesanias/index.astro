@@ -1,0 +1,47 @@
+---
+/** Handicrafts listing: pieces made by hand, fed by the `artesanias` collection. */
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { resumenEntrega } from '../../data/terminos';
+import ProductoCard from '../../components/ProductoCard.astro';
+import { ordenarProductos } from '../../components/ordenar-productos';
+
+const artesanias = ordenarProductos(await getCollection('artesanias'));
+---
+
+<Base
+  titulo="Artesanías"
+  descripcion={`Decoración artesanal hecha a mano en materiales naturales, en Santiago. Pago online o por transferencia. ${resumenEntrega()}`}
+>
+  <div class="contenedor">
+    <header class="encabezado">
+      <h1>Artesanías</h1>
+      <p>
+        Piezas hechas a mano con materiales naturales. Cada una es distinta: las formas y
+        texturas pueden variar de la que ves aquí.
+      </p>
+    </header>
+
+    <div class="grilla">
+      {artesanias.map((pieza) => <ProductoCard producto={pieza} />)}
+    </div>
+  </div>
+</Base>
+
+<style>
+  .encabezado {
+    padding-block: var(--espacio-xl) var(--espacio-l);
+    max-width: 60ch;
+
+    & p {
+      margin-block-start: var(--espacio-m);
+      color: var(--color-texto-suave);
+    }
+  }
+
+  .grilla {
+    display: grid;
+    gap: var(--espacio-m);
+    grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+  }
+</style>
